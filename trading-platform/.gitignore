@@ -1,0 +1,37 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.sample
+
+# SQLite databases, journals and backups
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# React and Vite
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Local output
+*.log
+.DS_Store

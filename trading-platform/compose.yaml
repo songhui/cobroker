@@ -1,0 +1,30 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    environment:
+      PRICE_SOURCE: ${PRICE_SOURCE:-yahoo}
+      DB_PATH: /data/${PRICE_SOURCE:-yahoo}.db
+    volumes:
+      - trading-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/accounts',timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 5
+  frontend:
+    build: ./frontend
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-8000}:80"
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+volumes:
+  trading-data:
